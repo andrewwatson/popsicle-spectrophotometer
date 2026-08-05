@@ -12,9 +12,13 @@ double-sided foam tape or hot glue -- this sidesteps needing to know your
 exact PCB hole pattern. A separate lid presses the popsicle down into the
 channel and helps block ambient light.
 """
+import os
 import manifold3d as m
 import numpy as np
 import trimesh
+
+# Output alongside this script (i.e. in cad/), regardless of cwd
+OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------- MEASURE & ADJUST THESE -----------------------
 wall = 2.4                # thickness of the block's outer faces, mm
@@ -134,7 +138,7 @@ def check_and_export(manifold_obj, name):
     verts = np.array(mesh.vert_properties)[:, :3]
     tris = np.array(mesh.tri_verts)
     tm = trimesh.Trimesh(vertices=verts, faces=tris, process=False)
-    tm.export("/sessions/sleepy-serene-allen/mnt/outputs/{}.stl".format(name))
+    tm.export(os.path.join(OUTPUT_DIR, "{}.stl".format(name)))
     return tm
 
 
@@ -175,7 +179,7 @@ if __name__ == "__main__":
         )
         ax.view_init(elev=elev, azim=azim)
         plt.tight_layout()
-        plt.savefig("/sessions/sleepy-serene-allen/mnt/outputs/{}".format(fname), dpi=150)
+        plt.savefig(os.path.join(OUTPUT_DIR, fname), dpi=150)
         plt.close(fig)
 
     print("Done.")
